@@ -29,7 +29,7 @@ end
 ### Create the QR code
 now in show action of users controllers we will show the qr code `app/controllers/users.rb`
 ```ruby
-class UsuariosController < ApplicationController
+class UsersController < ApplicationController
    def show
      @user = User.find(params[:id])
      @qr = RQRCode::QRCode.new(@user.provisioning_uri("Your app name"), :size => 7, :level => :h )
