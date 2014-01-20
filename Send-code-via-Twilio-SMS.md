@@ -1,7 +1,7 @@
 # 1. Create a class to manage sms
 First of all, add `twilio-ruby` gem to your `Gemfile`
 
-   gem 'twilio-ruby'
+    gem 'twilio-ruby'
 
 Create a model to manage the sms twilio API `app/models/send_code.rb`
 ```ruby 
