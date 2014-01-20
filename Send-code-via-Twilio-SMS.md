@@ -42,3 +42,7 @@ class User < ActiveRecord::Base
   end
 end
 ```
+
+### Resources
+
+https://www.twilio.com/docs/ruby/install
