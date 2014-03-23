@@ -1,3 +1,5 @@
+My example use mongoid and custom sms provider. For my case I had to make it more in JS with manual validations so this may not be for you. Take a closer look to Model and Controller on how active_model_otp is used.
+
 ## Model
  
       require "active_model_otp"
