@@ -40,6 +40,7 @@ end
 In the show view, we have to render the qr code in a html table `app/views/users/show.html.erb`
 ```rails
   ## This is your QR code
+<table class="qr">
   <% @qr.modules.each_index do |x| %>
       <tr>
         <% @qr.modules.each_index do |y| %>
