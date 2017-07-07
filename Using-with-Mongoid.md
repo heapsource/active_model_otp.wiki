@@ -14,7 +14,7 @@ class User
   field :otp_secret_key 
 ```
  
-##Controller
+## Controller
 ```ruby
 def check_verification_code
   data = {:result => false}
@@ -50,7 +50,7 @@ def create
   else
   ...
 ```
-##View(in HAML)
+## View (in HAML)
 ```html
 = bootstrap_form_for @provider, id: @provider.id,  validate: true  do |f|
   .span{style: 'text-align: center'}
@@ -68,7 +68,7 @@ def create
       = f.label :error_label, class: 'control-label', id: 'error_code_label'
       = f.label :success_label, class: 'control-label', id: 'success_code_label'
 ```
-##Scripts(in Coffescript)
+## Scripts (in Coffescript)
 ```javascript
 $("#verification_code").bind "keyup", ->
   if $(this).val().length is 6 #second clientside validation
