@@ -8,21 +8,19 @@ Create a model to manage the sms twilio API `app/models/send_code.rb`
 require 'twilio-ruby'
 
 class SendCode
-
-   def initialize
-     account_sid = "your_account_sid"
-     auth_token = "your_auth_code"
-     @client = Twilio::REST::Client.new account_sid, auth_token
-     @t_phone = "your_twilio_phone"
-   end 
+  def initialize
+    account_sid = "your_account_sid"
+    auth_token = "your_auth_code"
+    @client = Twilio::REST::Client.new account_sid, auth_token
+    @from = "your_twilio_phone"
+  end 
    
-   def send_sms(options = {})
-     @client.account.sms.messages.create(options.merge!({:from => @t_phone}))
-     
-   end
-
+  def send_sms(options = {})
+    @client.api.account.messages.create(options.merge!(from: @from))
+  end
 end
 ```
+
 # 2. Use the class in your model
 In your user model, require the `SendCode` class
 
@@ -38,7 +36,7 @@ class User < ActiveRecord::Base
   end
 
   def send_auth_code
-    SendCode.new.send_sms(:to => self.phone, :body => "Your OTP of my awesome website is #{self.otp_code}" 
+    SendCode.new.send_sms(to: self.phone, body: "Your OTP of my awesome website is #{self.otp_code}" 
   end
 end
 ```
