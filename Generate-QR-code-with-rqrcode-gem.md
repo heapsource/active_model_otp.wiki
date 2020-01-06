@@ -44,7 +44,7 @@ In the show view, we have to render the qr code in a html table `app/views/users
   <% @qr.modules.each_index do |x| %>
       <tr>
         <% @qr.modules.each_index do |y| %>
-            <% if @qr.dark?(x,y) %>
+            <% if @qr.qrcode.checked?(x,y) %>
                 <td class="black"/>
             <% else %>
                 <td class="white"/>
